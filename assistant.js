@@ -55,5 +55,12 @@
   }
   form.addEventListener("submit", event => {event.preventDefault(); ask(input.value);});
   section.querySelectorAll("[data-question]").forEach(button => button.addEventListener("click", () => {input.value = button.dataset.question; ask(input.value);}));
+  // Ссылки динамических карточек подставляют вопрос, но не расходуют API без отправки посетителем.
+  document.addEventListener("click", event => {
+    const link = event.target.closest("[data-context-question]");
+    if (!link || busy) return;
+    input.value = link.dataset.contextQuestion;
+    input.focus({preventScroll:true});
+  });
   checkStatus();
 })();

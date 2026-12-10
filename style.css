@@ -114,3 +114,58 @@ h2 { font-size: clamp(1.65rem, 3.2vw, 2.45rem); line-height: 1.15; }
   .practice-grid { grid-template-columns: 1fr; }
   .hero-portrait { width: min(56vw, 190px); }
 }
+
+/* Компактная анкета: детали доступны через общий ИИ-консультант. */
+main,footer{max-width:980px}
+main{padding-inline:clamp(16px,3vw,32px)}
+header{padding:10px max(4vw,16px)}
+section{padding-block:26px}
+.hero{grid-template-columns:minmax(0,1fr) 120px;gap:24px;padding-block:32px;overflow:visible}
+.hero h1{font-size:clamp(2rem,4vw,3rem);margin:0 0 8px;letter-spacing:-.04em}
+.hero-portrait{width:120px;grid-row:auto}
+.hero-copy{grid-row:auto}
+.hero .orb{display:none}
+.role{font-size:1.05rem;margin:0 0 8px}
+.hero-copy .lead,#about .lead{font-size:.98rem;line-height:1.6;margin:0}
+.hero-copy .ai-hero-link{display:block;margin:14px 0 0;max-width:100%;padding:10px 14px}
+h2{font-size:1.35rem;margin:0 0 12px;letter-spacing:-.02em}
+.section-header{margin-bottom:12px}
+.grid{gap:10px}
+.card,.project-card{padding:16px;border-radius:10px;box-shadow:none}
+.card h3,.project-card h3{font-size:1.05rem;margin:0 0 5px}
+.card p,.project-card p{font-size:.94rem;line-height:1.55;margin:5px 0}
+.project-card:first-child{grid-column:auto}
+.project-card{gap:5px}
+.card .subtitle{font-size:.76rem}
+.ai-context-link,.project-card .ai-context-link{color:#9fc3ff;margin-top:auto;padding-top:6px;min-height:44px;align-items:center;font-size:.88rem}
+.ai-context-link:hover,.skill-chip:hover{color:var(--ink)}
+#experience .grid{grid-template-columns:1fr}
+.skill-grid{display:flex;flex-wrap:wrap;gap:8px}
+.skill-chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:.88rem}
+.skill-chip:hover{border-color:var(--digital);text-decoration:none}
+.ai-layout{grid-template-columns:150px minmax(0,1fr);border-radius:12px}
+.ai-visual{min-height:0;padding:16px 8px}
+.ai-core{width:100px}
+.ai-core i:nth-child(3){inset:30px}
+.ai-wave{gap:2px;transform:scale(.7)}
+.ai-indicator{font-size:.68rem}
+.ai-content{padding:20px}
+.ai-content .lead{font-size:.95rem;margin:8px 0}
+.ai-prompts{margin:12px 0}
+.ai-section button{font-size:.85rem}
+.ai-input button{font-size:1.2rem}
+@media(max-width:700px){
+ .hero{grid-template-columns:minmax(0,1fr) 82px;gap:12px;padding-block:24px}
+ .hero-portrait{width:82px;grid-row:1;align-self:start}
+ .hero-copy{grid-row:1}
+ .hero h1{font-size:2rem;margin:0 0 8px}
+ .hero-copy .lead{font-size:.9rem}
+ section{padding-block:22px}
+ .project-grid{grid-template-columns:1fr}
+ .ai-layout{grid-template-columns:1fr}
+ .ai-visual{flex-direction:row;gap:10px;padding:12px;justify-content:flex-start}
+ .ai-core{width:48px}
+ .ai-core i{display:none}
+ .ai-wave{transform:scale(.35)}
+ .ai-content{padding:14px}
+}
