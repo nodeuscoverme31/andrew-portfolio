@@ -17,14 +17,14 @@ async function loadProfile(){
     for(const card of section.cards){
       const item=make("article",null,"card"+(projects?" project-card":skills?" skill-card":""));
       
-      if(skills){const link=make("a",card.title,"skill-chip");link.href="#assistant";link.dataset.contextQuestion=`Расскажи о навыках Андрея: ${card.title}. Какие есть практические примеры?`;grid.append(link);continue;}
+      if(skills){const link=make("a",card.title,"skill-chip");link.href="#assistant";link.dataset.contextLabel=card.title;link.dataset.contextKind="skill";link.dataset.contextQuestion=`Расскажи о навыках Андрея: ${card.title}. Какие есть практические примеры?`;grid.append(link);continue;}
       if(card.subtitle)item.append(make("p",card.subtitle,"subtitle"));
       item.append(make("h3",card.title));
       
       if(card.description&&!skills)item.append(make("p",card.description));
       if(card.items&&section.title!=="Профессиональный опыт"){const list=make("ul");for(const value of card.items)list.append(make("li",value));item.append(list);}
       if(card.tags&&!projects&&!skills){const tags=make("div",null,"tags");for(const value of card.tags)tags.append(make("span",value,"tag"));item.append(tags);}
-      if(projects||skills||section.title==="Профессиональный опыт"){const link=make("a",projects?"Обсудить проект с ИИ":skills?card.title:"Спросить о моём опыте","card-link ai-context-link");link.href="#assistant";link.dataset.contextQuestion=projects?`Расскажи о проекте «${card.title}» (${card.project_name||card.title}): замысел, что реализовано, какие сложности и уроки известны. Не выдумывай неизвестное.`:`Расскажи об опыте Андрея: ${card.title}. Приведи известные примеры и не выдумывай неизвестное.`;item.append(link);}
+      if(projects||skills||section.title==="Профессиональный опыт"){const link=make("a",projects?"Обсудить проект с ИИ":skills?card.title:"Спросить о моём опыте","card-link ai-context-link");link.href="#assistant";link.dataset.contextLabel=card.title;link.dataset.contextKind=projects?"project":"experience";link.dataset.contextQuestion=projects?`Расскажи о проекте «${card.title}» (${card.project_name||card.title}): замысел, что реализовано, какие сложности и уроки известны. Не выдумывай неизвестное.`:`Расскажи об опыте Андрея: ${card.title}. Приведи известные примеры и не выдумывай неизвестное.`;item.append(link);}
       grid.append(item);
     }
     block.append(grid);fragment.append(block);
