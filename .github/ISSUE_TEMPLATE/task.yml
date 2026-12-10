@@ -1,0 +1,16 @@
+name: Задача портфолио
+description: Обновление содержания, исправление или новая функция
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Цель и основание
+      description: Что нужно изменить и почему; только публичные сведения.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Критерии приёмки
+    validations:
+      required: true
