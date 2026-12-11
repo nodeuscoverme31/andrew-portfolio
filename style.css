@@ -280,5 +280,11 @@ h2{font-size:1.55rem;font-weight:680;letter-spacing:-.035em;margin:0 0 16px}
 
 #contacts .pdf-button{display:inline-flex;align-items:center;gap:8px;margin-top:12px;text-decoration:none}
 
-/* Questions for employers; reuse the existing assistant. */
-.hr-content{min-width:0}.hr-content>.lead{margin:0 0 16px}.hr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hr-question{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--panel)}.hr-question strong{font-size:.96rem}.hr-question span{font-size:.83rem;color:var(--muted)}.hr-question:hover{border-color:var(--accent);text-decoration:none}.hr-custom{display:inline-flex;margin-top:12px;min-height:44px;align-items:center;color:var(--digital)}@media(max-width:520px){.hr-grid{grid-template-columns:1fr}}
+/* Compact employer questions in the hero. */
+.hero .hr-inline{display:block;gap:0;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);scroll-margin-top:12px}
+.hero .hr-inline h2{font-size:.95rem;letter-spacing:0;font-weight:650;margin:0 0 10px}
+.hr-chips{display:flex;flex-wrap:wrap;gap:8px}
+.hr-chip{display:inline-flex;align-items:center;min-height:44px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-size:.85rem;line-height:1.35;background:transparent}
+.hr-chip:hover{color:var(--accent);border-color:var(--accent);text-decoration:none}
+.hr-chip-custom{color:var(--digital)}
+@media(max-width:700px){.hero .hr-inline{margin-top:16px;padding-top:12px}.hr-chips{gap:6px}.hr-chip{padding-inline:10px;font-size:.8rem}}
