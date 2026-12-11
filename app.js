@@ -30,41 +30,7 @@ async function loadProfile(){
     block.append(grid);fragment.append(block);
   });
   container.replaceChildren(fragment);
-  const links=document.getElementById("links");links.replaceChildren(...data.contacts.map(contact=>{const link=make("a",contact.label);const url=new URL(contact.url);if(url.protocol==="https:")link.href=url.href;return link;}));
-  preparePrint(data);
+  const links=document.getElementById("links");links.replaceChildren(...data.contacts.map(contact=>{const link=make("a",contact.label);const url=new URL(contact.url);if(["https:","mailto:"].includes(url.protocol))link.href=url.href;return link;}));
   if(location.hash){const target=document.getElementById(location.hash.slice(1));if(target&&container.contains(target))target.scrollIntoView();}
 }
 loadProfile().catch(()=>{const loading=document.getElementById("loading");if(loading)loading.textContent="Не удалось загрузить данные. Обновите страницу или воспользуйтесь контактами ниже.";});
-
- // Печатная версия строится из того же публичного профиля, без истории чата.
-function preparePrint(data){
-  const root=document.getElementById("print-resume");
-  const heading=make("div",null,"print-heading");
-  heading.append(make("h1",data.name),make("p",data.role,"print-role"),make("p",data.intro));
-  const contact=make("p",null,"print-contact");
-  for(const entry of data.contacts){
-    const url=new URL(entry.url);
-    if(url.protocol!=="https:")continue;
-    const link=make("a",entry.label+": "+url.href);link.href=url.href;
-    contact.append(link);
-  }
-  heading.append(contact);
-  const fragment=document.createDocumentFragment();fragment.append(heading);
-  const rank=title=>{const i=order.indexOf(title);return i<0?order.length:i;};
-  for(const section of [...data.sections].sort((a,b)=>rank(a.title)-rank(b.title))){
-    const block=make("section",null,"print-section");block.append(make("h2",section.title));
-    for(const card of section.cards){
-      const item=make("div",null,"print-item");item.append(make("h3",card.title));
-      if(card.subtitle)item.append(make("p",card.subtitle,"print-subtitle"));
-      if(card.description)item.append(make("p",card.description));
-      if(card.items){const list=make("ul");for(const value of card.items)list.append(make("li",value));item.append(list);}
-      if(card.tags)item.append(make("p",card.tags.join(" · "),"print-tags"));
-      block.append(item);
-    }
-    fragment.append(block);
-  }
-  root.replaceChildren(fragment);
-  const button=document.getElementById("pdf-export");
-  button.disabled=false;
-  button.addEventListener("click",()=>window.print());
-}

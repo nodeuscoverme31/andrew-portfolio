@@ -1,5 +1,6 @@
 """Проверка структуры публичного профиля и локальных ресурсов."""
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlparse
 from html.parser import HTMLParser
@@ -26,12 +27,20 @@ assert profile["contacts"]
 for contact in profile["contacts"]:
     assert nonempty(contact["label"])
     url = urlparse(contact["url"])
-    assert url.scheme == "https" and url.netloc and not url.username
+    if url.scheme == "mailto":
+        assert not url.netloc and not url.query and not url.fragment
+        assert re.fullmatch(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", url.path)
+    else:
+        assert url.scheme == "https" and url.netloc and not url.username
 class Resources(HTMLParser):
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
         for key in ("src", "href"):
             value = values.get(key, "")
+            # Generated and verified separately by the Pages build.
+            if tag == "a" and key == "href" and value == "./resume.pdf" and "download" in values:
+                assert (root / "scripts/generate_resume.py").is_file()
+                continue
             if value.startswith("./"):
                 assert (root / value).is_file(), value
 Resources().feed((root / "index.html").read_text(encoding="utf-8"))

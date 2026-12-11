@@ -1,0 +1,68 @@
+name: Build and deploy portfolio
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-pages-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-core poppler-utils
+          python -m pip install --only-binary=:all: -r requirements-pdf.txt
+          python -m pip check
+      - name: Generate and verify PDF
+        run: |
+          python scripts/generate_resume.py
+          pdfinfo resume.pdf | grep -q 'Page size:.*A4'
+          pdftotext resume.pdf /tmp/resume.txt
+          grep -Fq 'Андрей' /tmp/resume.txt
+          grep -Fq 'Профессиональный опыт' /tmp/resume.txt
+          grep -Fq '608858@gmail.com' /tmp/resume.txt
+          grep -Fq 'Проекты' /tmp/resume.txt
+          grep -Fq 'Инженерные компетенции' /tmp/resume.txt
+          grep -Fq 'Исследования и развитие' /tmp/resume.txt
+          node --check app.js
+          node --check assistant.js
+          python -m json.tool profile.json >/dev/null
+          grep -Fq 'href="./resume.pdf" download=' index.html
+          ! grep -Fq 'window.print(' app.js
+      - name: Assemble public files only
+        run: |
+          mkdir -p _site
+          cp index.html style.css app.js assistant.js profile.json portrait.webp resume.pdf _site/
+          touch _site/.nojekyll
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
