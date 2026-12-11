@@ -277,22 +277,5 @@ h2{font-size:1.55rem;font-weight:680;letter-spacing:-.035em;margin:0 0 16px}
  section{padding-block:24px}
 }
 @media(max-width:420px){.hero{grid-template-columns:1fr}.hero-portrait{grid-column:1;grid-row:1;width:180px}.hero-copy{grid-column:1;grid-row:2}}
-#print-resume{display:none}
-@page{size:A4;margin:15mm 16mm}
-@media print{
- html,body{background:#fff!important;color:#17212a!important;font:10.5pt/1.35 Arial,sans-serif;scroll-behavior:auto}
- body>header,body>main,body>footer,body>.skip,body>noscript{display:none!important}
- #print-resume{display:block!important;max-width:none;margin:0;padding:0}
- #print-resume h1{font-size:28pt;letter-spacing:-.04em;margin:0 0 3mm;color:#17212a}
- #print-resume p{margin:1mm 0 2mm}
- #print-resume .print-role{font-size:13pt;font-weight:bold;color:#315d50}
- #print-resume .print-heading{border-bottom:1pt solid #315d50;padding-bottom:3mm}
- #print-resume .print-contact{font-size:9pt;overflow-wrap:anywhere}
- #print-resume .print-contact a{display:block;color:#17212a;text-decoration:none}
- #print-resume section{padding:3mm 0 0;border:0}
- #print-resume h2{font-size:13pt;color:#315d50;margin:0 0 2mm;border-bottom:.5pt solid #cbd5d1;padding-bottom:1mm;break-after:avoid}
- #print-resume h3{font-size:11pt;color:#17212a;margin:0 0 1mm;break-after:avoid}
- #print-resume .print-item{break-inside:avoid;margin:0 0 3mm}
- #print-resume .print-subtitle,#print-resume .print-tags{font-size:9pt;color:#45535d}
- #print-resume ul{padding-left:5mm;margin:1mm 0}
-}
+
+#contacts .pdf-button{display:inline-flex;align-items:center;gap:8px;margin-top:12px;text-decoration:none}
