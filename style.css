@@ -288,3 +288,6 @@ h2{font-size:1.55rem;font-weight:680;letter-spacing:-.035em;margin:0 0 16px}
 .hr-chip:hover{color:var(--accent);border-color:var(--accent);text-decoration:none}
 .hr-chip-custom{color:var(--digital)}
 @media(max-width:700px){.hero .hr-inline{margin-top:16px;padding-top:12px}.hr-chips{gap:6px}.hr-chip{padding-inline:10px;font-size:.8rem}}
+
+/* Non-modal conversation: page remains independently scrollable. */
+.ai-dock{width:min(460px,calc(100vw - 48px));height:min(640px,calc(100dvh - 112px))}.ai-dock .ai-visual{display:none}.ai-dock .chat-messages{max-height:none;min-height:60px}.ai-dock .ai-prompts{flex-direction:row;flex-wrap:wrap;max-height:120px;overflow:auto;align-items:flex-start}.ai-dock .ai-prompts:not([hidden])::before{content:"Продолжить разговор";display:block;width:100%;font-size:.72rem;color:var(--muted)}.ai-dock .ai-prompts button{font-size:.78rem;min-height:32px;padding:5px 9px;border-radius:12px}.ai-dock .ai-content{overflow:hidden}.chat-assistant{background:var(--bg);border-radius:10px;padding:10px 12px}.ai-dock-header #ai-close{color:var(--ink)}@media(max-width:700px){.ai-dock{width:calc(100vw - 24px);height:min(550px,65dvh);max-height:calc(100dvh - 96px)}}

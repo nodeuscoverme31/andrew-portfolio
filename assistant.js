@@ -10,19 +10,15 @@
   const close = document.getElementById("ai-close");
   const prompts = section.querySelector(".ai-prompts");
   const contextLabel = document.getElementById("ai-context-label");
-  const sessions = new Map();
-  let active, lastTrigger = null;
+  const active = {kind: 'general', label: 'Обо мне', detail: '', messages: [], busy: false, error: '', draft: ''};
+  let lastTrigger = null;
   const suggestions = {
     general: ["Какой у Андрея практический опыт?", "Какие задачи ему можно доверить?", "Как он использует ИИ в работе?"],
+    hr: ["Можешь привести конкретный пример?", "Какие результаты подтверждены?", "Какие навыки Андрей ещё развивает?"],
     project: ["Зачем создавался проект?", "Что уже реализовано?", "Какие трудности возникли и чему научился Андрей?"],
     skill: ["Где Андрей применял этот навык?", "Какие инструменты использует?", "Какой уровень опыта подтверждён?"],
     experience: ["Чем Андрей занимается на работе?", "Какой опыт диагностики и тестирования у него есть?"]
   };
-  function getSession(kind = "general", label = "Обо мне", detail = "") {
-    const key = kind === "general" ? "general" : kind + ":" + label;
-    if (!sessions.has(key)) sessions.set(key, {kind, label, detail, messages: [], busy: false, error: "", draft: ""});
-    return sessions.get(key);
-  }
   function bubble(role, text) {
     const node = document.createElement("div");
     node.className = "chat-bubble chat-" + role;
@@ -36,12 +32,15 @@
   }
   function render() {
     contextLabel.textContent = active.label;
-    const greeting = active.kind === "general" ? "Могу рассказать об опыте Андрея, его проектах и планах." : "Могу рассказать подробнее по теме «" + active.label + "».";
+    const greeting = "Здравствуйте! Я могу рассказать об опыте Андрея, его проектах и профессиональных целях. С чего начнём?";
     transcript.replaceChildren(bubble("assistant", greeting), ...active.messages.map(m => bubble(m.role, m.text)));
     if (active.busy) transcript.append(bubble("pending", "Готовлю ответ…"));
     if (active.error) transcript.append(bubble("error", active.error));
-    prompts.hidden = active.messages.length > 0;
-    prompts.replaceChildren(...(suggestions[active.kind] || suggestions.general).map(question => {
+    const asked = new Set(active.messages.filter(m => m.role === "user").map(m => m.text));
+    const followups = [...(suggestions[active.kind] || []), ...suggestions.general, "Какие проекты Андрей довёл до рабочего результата?", "Какие технологии он освоил на практике?", "Что Андрей ещё изучает?", "Какая работа ему интересна?"];
+    const next = [...new Set(followups)].filter(q => !asked.has(q)).slice(0, 3);
+    prompts.hidden = active.busy || !next.length;
+    prompts.replaceChildren(...next.map(question => {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = question;
@@ -51,7 +50,7 @@
     input.value = active.draft;
     // Ограничение символов учитывает тему, инструкции и лимит Worker.
     input.maxLength = Math.max(100, 1000 - prefix(active).length - 35);
-    const anyBusy = [...sessions.values()].some(s => s.busy);
+    const anyBusy = active.busy;
     input.readOnly = anyBusy;
     document.getElementById("ai-send").disabled = anyBusy;
     prompts.querySelectorAll("button").forEach(button => button.disabled = anyBusy);
@@ -82,7 +81,7 @@
   }
   async function ask(raw) {
     const session = active, question = raw.trim();
-    if (session.busy || !question || [...sessions.values()].some(s => s.busy)) return;
+    if (session.busy || !question) return;
     const payload = buildQuestion(session, question);
     if (!payload) { session.error = "Сократите вопрос, пожалуйста."; render(); return; }
     session.busy = true;
@@ -111,7 +110,7 @@
   }
   function openPanel(trigger, kind, label, detail) {
     lastTrigger = trigger;
-    if (kind || !active) active = getSession(kind, label, detail);
+    if (kind && !active.busy) { active.kind = kind; active.label = label || "Обо мне"; active.detail = detail || ""; }
     section.hidden = false;
     launcher.setAttribute("aria-expanded", "true");
     render();
@@ -133,7 +132,8 @@
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     openPanel(link, link.dataset.contextKind || "general", link.dataset.contextLabel, link.dataset.contextQuestion);
-    if (link.dataset.initialQuestion && !active.messages.length && !active.busy) ask(link.dataset.initialQuestion);
+    const question = link.dataset.initialQuestion || link.dataset.contextQuestion;
+    if (question && !active.busy) ask(question);
   });
   if (location.hash === "#assistant") openPanel(launcher);
 })();
