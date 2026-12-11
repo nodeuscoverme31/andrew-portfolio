@@ -197,3 +197,26 @@ footer{padding-bottom:90px}
 @media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr) minmax(100px,150px);gap:14px}.hero-portrait{width:100%;align-self:center}.ai-launcher{right:12px;bottom:12px}.ai-dock{right:12px;bottom:76px;width:calc(100vw - 24px);max-height:calc(100dvh - 96px)}}
 @media(max-width:380px){.hero{grid-template-columns:1fr}.hero-portrait{grid-column:1;grid-row:1;width:150px}.hero-copy{grid-row:2}}
 @media(prefers-reduced-motion:reduce){.launcher-orb,.ai-dock{animation:none}}
+
+/* Диалог вместо формы: одна прокручиваемая лента, поле ввода остаётся снизу. */
+.ai-dock{overflow:hidden;display:flex;flex-direction:column}
+.ai-dock-header{flex-shrink:0}
+.chat-heading{display:flex;flex-direction:column;gap:3px;min-width:0}
+.chat-heading strong{font-size:.96rem;color:var(--ink)}
+.chat-heading span{font-size:.78rem;overflow-wrap:anywhere}
+.ai-dock .ai-layout{display:flex;flex-direction:column;min-height:0;flex:1}
+.ai-dock .ai-visual{flex-shrink:0;padding:8px 16px}
+.ai-dock .ai-content{display:flex;flex-direction:column;min-height:0;flex:1;gap:10px;padding:12px 16px}
+.chat-messages{display:flex;flex-direction:column;gap:14px;min-height:72px;max-height:360px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:4px 2px 8px;flex:1}
+.chat-bubble{flex-shrink:0;align-self:flex-start;max-width:94%;font-size:.92rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-author{display:block;color:var(--muted);font-size:.7rem;margin-bottom:3px}
+.chat-user{align-self:flex-end;background:#263849;padding:10px 12px;border-radius:12px 12px 3px 12px;max-width:85%}
+.chat-assistant{padding:3px 2px}
+.chat-pending,.chat-error{color:var(--muted);font-size:.85rem}
+.ai-dock .ai-prompts{margin:0;flex-shrink:0;gap:6px}
+.ai-dock .ai-prompts[hidden]{display:none}
+.ai-dock .ai-prompts button{padding:8px 12px;min-height:44px}
+.ai-dock #ai-form{flex-shrink:0;margin:0}
+.ai-dock .ai-caption{flex-shrink:0;margin:0;font-size:.68rem}
+@media(max-height:650px){.ai-dock .ai-visual{display:none}.chat-messages{max-height:240px}.ai-dock .ai-prompts{max-height:125px;overflow:auto}}
+@media(max-width:700px){.ai-dock .ai-content{padding:10px 12px}.chat-messages{max-height:320px}}
