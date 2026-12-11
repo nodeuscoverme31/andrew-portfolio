@@ -133,6 +133,7 @@
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     openPanel(link, link.dataset.contextKind || "general", link.dataset.contextLabel, link.dataset.contextQuestion);
+    if (link.dataset.initialQuestion && !active.messages.length && !active.busy) ask(link.dataset.initialQuestion);
   });
   if (location.hash === "#assistant") openPanel(launcher);
 })();

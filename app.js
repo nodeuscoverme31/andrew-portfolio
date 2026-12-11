@@ -4,7 +4,7 @@ const order=["Профессиональный опыт","Проекты","Ин�
 const ids={"Проекты":"projects","Инженерные компетенции":"skills","Профессиональный опыт":"experience","Образование и обучение":"education","Исследования и развитие":"research"};
 async function loadProfile(){
   const response=await fetch("./profile.json");if(!response.ok)throw new Error("HTTP "+response.status);const data=await response.json();
-  for(const [id,value] of Object.entries({name:data.name,role:data.role,intro:data.intro,bio:data.about})){document.getElementById(id).textContent=value;}
+  for(const [id,value] of Object.entries({name:data.name,role:data.role,intro:data.intro})){document.getElementById(id).textContent=value;}
   const container=document.getElementById("sections"),fragment=document.createDocumentFragment();
   const rank=title=>{const i=order.indexOf(title);return i<0?order.length:i;};
   [...data.sections].sort((a,b)=>rank(a.title)-rank(b.title)).forEach((section,index)=>{
